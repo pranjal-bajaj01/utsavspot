@@ -40,7 +40,7 @@
    cards.append(item);
   }
   empty.hidden=list.length!==0;
-  if(!list.length){empty.querySelector('p').textContent=shortlist?'Save a venue using the bookmark on its photo.':'No venues match these filters.';const btn=empty.querySelector('button');btn.textContent=shortlist?'Explore venues':'Reset filters';btn.onclick=()=>{if(!shortlist){form.reset();get('#area').selectedIndex=0;get('#budget').selectedIndex=0;guests=50;occasion='Any occasion';date='';searched=false;}page='home';update();};}
+  if(!list.length){empty.querySelector('p').textContent=shortlist?'Save a venue using the bookmark on its photo.':'No venues match these filters.';const btn=empty.querySelector('button');btn.textContent=shortlist?'Explore venues':'Reset filters';btn.onclick=()=>{if(!shortlist){form.reset();for(const id of ['#area','#budget']){const node=get(id);node.selectedIndex=0;node.refreshPicker?.();}guests=50;occasion='Any occasion';date='';searched=false;}page='home';update();};}
   refreshIcons();
  }
  function openRoom(v){
@@ -61,7 +61,18 @@
  site.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{page=b.dataset.go;update();});
  get('#area').onchange=get('#budget').onchange=()=>{searched=true;update();};
  window.addEventListener('utsav-change',()=>{if(page!=='room')update();});
- form.onsubmit=e=>{e.preventDefault();closePicker();guests=Number(form.elements.guests.value);occasion=form.elements.occasion.value;date=form.elements.date.value;searched=true;page='home';update();get('#uf-live').textContent=get('#uf-results-meta').textContent+'. '+dateText()+'. Availability needs venue confirmation.';};
+ const guestLimits={under:[1,49,25],mid:[251,350,300],large:[351,500,500],plus:[501,null,501]};
+ const exact=form.elements.exactGuests;
+ function setGuestRange(){
+  const range=guestLimits[form.elements.guests.value];
+  exact.parentElement.hidden=!range;exact.disabled=!range;exact.required=Boolean(range);
+  if(!range)return;
+  exact.min=range[0];if(range[1]===null)exact.removeAttribute('max');else exact.max=range[1];
+  if(exact.value===''||!exact.validity.valid)exact.value=range[2];
+ }
+ form.elements.guests.addEventListener('change',setGuestRange);
+ form.addEventListener('reset',()=>queueMicrotask(setGuestRange));
+ form.onsubmit=e=>{e.preventDefault();closePicker();guests=Number(exact.disabled?form.elements.guests.value:exact.value);occasion=form.elements.occasion.value;date=form.elements.date.value;searched=true;page='home';update();get('#uf-live').textContent=get('#uf-results-meta').textContent+'. '+dateText()+'. Availability needs venue confirmation.';};
  const optionIcons={
   occasion:['sparkles','flower-2','cake','heart','briefcase-business'],
   guests:['users','users','users','users','users']
@@ -72,32 +83,42 @@
   const {button,panel}=currentPicker;
   button.setAttribute('aria-expanded','false');
   button.removeAttribute('aria-activedescendant');
-  panel.hidden=true;currentPicker=null;
+  if(panel.hidePopover&&panel.matches(':popover-open'))panel.hidePopover();panel.hidden=true;currentPicker=null;
  }
  function positionPicker(){
   if(!currentPicker||currentPicker.calendar)return;
   const {button,panel}=currentPicker;
-  const field=button.getBoundingClientRect(),bar=form.getBoundingClientRect(),bounds=site.getBoundingClientRect();
-  const width=Math.min(Math.max(field.width,245),bar.width-12);
-  const x=Math.max(5,Math.min(field.left-bar.left,bar.width-width-7));
-  const below=bounds.bottom-field.bottom-12,above=field.top-bounds.top-12;
-  const flip=below<panel.scrollHeight+2 && above>below;
-  panel.style.width=width+'px';panel.style.left=x+'px';
-  panel.style.maxHeight=Math.max(88,flip?above:below)+'px';
-  panel.style.top=(flip?field.top-bar.top-panel.offsetHeight-6:field.bottom-bar.top+5)+'px';
+  const rect=button.getBoundingClientRect();
+  const width=Math.min(Math.max(rect.width,220),innerWidth-16);
+  const below=innerHeight-rect.bottom-10,above=rect.top-10;
+  const up=below<Math.min(panel.scrollHeight+2,340)&&above>below;
+  panel.style.width=width+'px';panel.style.maxHeight=Math.max(88,Math.min(360,up?above:below))+'px';
+  const left=Math.max(8,Math.min(rect.left,innerWidth-width-8));
+  const top=up?rect.top-panel.offsetHeight-5:rect.bottom+5;
+  const floating=panel.matches(':popover-open');
+  panel.style.left=(floating?left:left-rect.left)+'px';panel.style.top=(floating?top:top-rect.top)+'px';
  }
+ let menuId=0;
  function setupPicker(select){
-  const label=select.parentElement,field=document.createElement('div'),caption=label.querySelector('span');
-  field.className=label.className;label.replaceWith(field);caption.className='uf-field-caption';
-  const name=caption.textContent.trim(),key='uf-menu-'+select.name;
+  if(select.refreshPicker)return;
+  const label=select.parentElement,field=document.createElement('div');
+  if(label.tagName!=='LABEL')return;
+  const selectName=select.name||select.id;
+  const caption=label.querySelector('span')||document.createElement('span');
+  const name=caption.textContent.trim()||[...label.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent.trim()).join(' ');
+  if(!caption.textContent)caption.textContent=name;
+  field.className=(label.className+' uf-field uf-control').trim();label.replaceWith(field);caption.className='uf-field-caption';
+  const key='uf-menu-'+(++menuId);
   const button=document.createElement('button'),panel=document.createElement('div');
   button.type='button';button.className='uf-picker';button.setAttribute('role','combobox');button.setAttribute('aria-haspopup','listbox');button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls',key);
   panel.className='uf-options';panel.id=key;panel.hidden=true;panel.setAttribute('role','listbox');panel.setAttribute('aria-label',name);
-  select.hidden=true;field.append(caption,select,button);form.append(panel);
+  if(panel.showPopover)panel.setAttribute('popover','manual');
+  select.hidden=true;field.append(caption,select,button,panel);
   let active=select.selectedIndex,letters='',lastKey=0;
   const rows=Array.from(select.options,(option,i)=>{
+   const icon=(selectName==='occasion'?optionIcons.occasion[i]:'')||({guests:'users',area:'map-pin',budget:'briefcase-business',menu:'cake',period:'calendar-days','partner-venue':'map-pin'})[selectName]||'flower-2';
    const row=document.createElement('div');row.id=key+'-'+i;row.className='uf-option';row.setAttribute('role','option');
-   row.innerHTML='<span class="uf-option-icon" aria-hidden="true"><i data-lucide="'+optionIcons[select.name][i]+'"></i></span><span></span><span class="uf-tick" aria-hidden="true">✓</span>';
+   row.innerHTML='<span class="uf-option-icon" aria-hidden="true"><i data-lucide="'+icon+'"></i></span><span></span><span class="uf-tick" aria-hidden="true">✓</span>';
    row.children[1].textContent=option.text;panel.append(row);
    row.onpointermove=()=>highlight(i,false);row.onmousedown=e=>e.preventDefault();row.onclick=()=>choose(i);
    return row;
@@ -107,11 +128,11 @@
    active=i;rows.forEach((r,n)=>r.classList.toggle('is-active',n===i));button.setAttribute('aria-activedescendant',rows[i].id);
    if(scroll){const row=rows[i];if(row.offsetTop<panel.scrollTop)panel.scrollTop=row.offsetTop;else if(row.offsetTop+row.offsetHeight>panel.scrollTop+panel.clientHeight)panel.scrollTop=row.offsetTop+row.offsetHeight-panel.clientHeight;}
   }
-  function open(){closePicker();panel.hidden=false;currentPicker={button,panel};button.setAttribute('aria-expanded','true');positionPicker();highlight(select.selectedIndex,true);}
+  function open(){closePicker();panel.hidden=false;if(panel.showPopover)panel.showPopover();currentPicker={button,panel};button.setAttribute('aria-expanded','true');positionPicker();highlight(select.selectedIndex,true);}
   function choose(i){select.selectedIndex=i;sync();closePicker();button.focus({preventScroll:true});select.dispatchEvent(new Event('change',{bubbles:true}));}
   button.onclick=()=>panel.hidden?open():closePicker();
   button.onkeydown=e=>{
-   if(e.key==='Escape'||e.key==='Tab'){if(!panel.hidden){closePicker();if(e.key==='Escape')e.preventDefault();}return;}
+   if(e.key==='Escape'||e.key==='Tab'){if(!panel.hidden){closePicker();if(e.key==='Escape'){e.preventDefault();e.stopPropagation();}}return;}
    if(['Enter',' '].includes(e.key)){e.preventDefault();if(panel.hidden)open();else choose(active);return;}
    if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){
     e.preventDefault();if(panel.hidden)open();
@@ -120,9 +141,13 @@
    }
    if(e.key.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();const now=Date.now();letters=(now-lastKey>700?'':letters)+e.key.toLowerCase();lastKey=now;if(panel.hidden)open();const i=Array.from(select.options).findIndex(o=>o.text.toLowerCase().startsWith(letters));if(i>=0)highlight(i,true);}
   };
-  form.addEventListener('reset',()=>{closePicker();queueMicrotask(sync);});sync();
+  select.form?.addEventListener('reset',()=>{closePicker();queueMicrotask(sync);});select.refreshPicker=sync;sync();
  }
- form.querySelectorAll('select').forEach(setupPicker);
+ window.utsavPickers=scope=>{scope.querySelectorAll('select').forEach(setupPicker);refreshIcons();};
+ window.utsavPickers(site);
+ get('#desk').addEventListener('close',closePicker);
+ window.addEventListener('resize',positionPicker);
+ document.addEventListener('scroll',e=>{if(currentPicker && !currentPicker.panel.contains(e.target))positionPicker();},true);
  function setupCalendar(){
   const trigger=get('#uf-date-open'),panel=get('#uf-calendar'),grid=panel.querySelector('.uf-cal-grid');
   const period=panel.querySelector('.uf-cal-period'),week=panel.querySelector('.uf-cal-week');

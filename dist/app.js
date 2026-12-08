@@ -15,7 +15,7 @@ window.UtsavUI = (() => {
     dlg.setAttribute('aria-labelledby','desk-title');
     body.innerHTML='<h2 id="desk-title">'+esc(title)+'</h2>'+html+'<p class="panel-error" role="alert" hidden></p>';
     if(!dlg.open)dlg.showModal();
-    dlg.scrollTop=0;
+    dlg.scrollTop=0;queueMicrotask(()=>window.utsavPickers(body));
   }
   async function run(fn){
     try{await fn();}catch(e){const el=q('.panel-error');if(el){el.hidden=false;el.textContent=e.message||'Please try again.';}}
@@ -107,7 +107,7 @@ window.UtsavUI = (() => {
   function how(){panel('UtsavSpot','How booking works','<ol class="guide"><li><b>Explore the space.</b> Filter by occasion, date and guests. Shortlist a room, tour the pavilion or request a visit.</li><li><b>Build an all-in quote.</b> Choose a shift, menu and approved vendors. Each package shows its full cost before the hold.</li><li><b>Hold and confirm.</b> Place a 15-minute hold and simulate a 10–15% token. The partner desk issues written confirmation and releases the demo token.</li><li><b>Celebrate and settle.</b> Simulate delivery to see the balance and the venue, vendor and platform shares.</li></ol><details><summary>How the marketplace earns</summary><p>Owners can offer lower net rates on slow dates. Smaller peak-date fees and optional extras preserve the owner’s core catering rate. Featured placement and calendar Pro are optional partner products.</p><p>In the deck’s illustrative 200-guest example, the family pays ₹3.82 lakh against a ₹4 lakh direct quote. The hall receives ₹3 lakh, vendors receive ₹55,000, and UtsavSpot earns ₹27,000 before its costs. Actual savings depend on the negotiated package.</p></details><details><summary>Milestone payment illustration</summary><p>A ₹2 lakh booking with a 10% token leaves ₹1.8 lakh. Three equal sample milestones would be ₹60,000 each. Financing and EMI lending are future partner services.</p></details>');}
   function help(){
     const brief='Hello UtsavSpot, I would like help finding a celebration venue in Ghaziabad. My occasion, date, guest count and budget are: ';
-    panel('Concierge','Plan a venue visit','<p>Pick a hall to request a sample visit, or prepare an enquiry to share with your own contact.</p><div class="toolbar">'+M.venues.map((v,i)=>button(v.name,'v'+i)).join('')+'</div><label>Your WhatsApp enquiry<textarea id="brief" rows="4">'+esc(brief)+'</textarea></label><button class="soft" data-act="whats">Open WhatsApp draft</button><p class="hint">Choose the recipient in WhatsApp. The demo has no staffed phone line.</p>',{v0:()=>visit(M.venues[0]),v1:()=>visit(M.venues[1]),whats:()=>window.open('https://wa.me/?text='+encodeURIComponent(q('#brief').value),'_blank','noopener,noreferrer')});
+    panel('Concierge','Plan a venue visit','<p>Pick a hall to request a sample visit, or prepare an enquiry to share with your own contact.</p><div class="toolbar">'+M.venues.map((v,i)=>button(v.name,'v'+i)).join('')+'</div><label>Your WhatsApp enquiry<textarea id="brief" rows="4">'+esc(brief)+'</textarea></label><button class="soft" data-act="whats">Open WhatsApp draft</button><p class="hint">Choose the recipient in WhatsApp. The demo has no staffed phone line.</p>',{...Object.fromEntries(M.venues.map((v,i)=>['v'+i,()=>visit(v)])),whats:()=>window.open('https://wa.me/?text='+encodeURIComponent(q('#brief').value),'_blank','noopener,noreferrer')});
   }
   const routes={trips,partners,how,help,tour};
   document.addEventListener('click',e=>{const el=e.target.closest('[data-app]');if(el&&routes[el.dataset.app])routes[el.dataset.app]();});
