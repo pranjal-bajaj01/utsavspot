@@ -1,0 +1,148 @@
+
+#utsav-floral .uf-preview{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#utsav-floral .uf-site{--ink:#33252c;--plum:#602d46;--cream:#fbf7ef;--soft:#74686a;--line:#dfd4c7;--gold:#ac7534;--serif:Georgia,'Times New Roman',serif;color-scheme:light;container-name:utsav;container-type:inline-size;background:var(--cream);color:var(--ink);font:14px/1.45 'Segoe UI',Arial,sans-serif;width:100%;max-width:1080px;margin-inline:auto;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:left}
+#utsav-floral.phone .uf-site{max-width:390px}
+#utsav-floral .uf-site *{box-sizing:border-box}
+#utsav-floral .uf-site [hidden]{display:none!important}
+#utsav-floral .uf-site :is(p,h1,h2,h3){margin:0}
+#utsav-floral .uf-site :is(button,input,select){font:inherit}
+#utsav-floral .uf-site button{color:inherit;cursor:pointer}
+#utsav-floral .uf-site :focus-visible{outline:3px solid #a368a0;outline-offset:3px}
+#utsav-floral .uf-site svg{width:16px;height:16px;flex:none}
+#utsav-floral .uf-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 5%;border-bottom:1px solid var(--line)}
+#utsav-floral .uf-brand,#utsav-floral .uf-bar nav,#utsav-floral .uf-city,#utsav-floral .uf-shortlist,#utsav-floral .uf-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+#utsav-floral .uf-brand{border:0;background:none;color:var(--plum);font:600 28px/.95 var(--serif);letter-spacing:-1.6px;padding:2px 0;min-height:40px}
+#utsav-floral .uf-flower{position:relative;display:inline-block;width:1em;height:1em;flex:none;color:var(--gold);font-size:29px}
+#utsav-floral .uf-flower i{position:absolute;width:20%;height:47%;left:40%;top:3%;border:1.4px solid currentColor;border-radius:60% 60% 50% 50%;transform-origin:50% 100%;transform:rotate(var(--a))}
+#utsav-floral .uf-flower:after{content:'';position:absolute;left:42%;top:42%;height:16%;width:16%;border-radius:50%;background:currentColor}
+#utsav-floral .uf-bar nav{gap:19px;color:var(--soft);font-size:13px}
+#utsav-floral .uf-shortlist,#utsav-floral .uf-secondary{background:transparent;border:1px solid var(--line);border-radius:100px;padding:8px 12px;min-height:38px}
+#utsav-floral .uf-count{min-width:17px;text-align:center;font-size:11px;color:var(--plum);background:#efe2e5;border-radius:20px}
+#utsav-floral .uf-hero{padding:23px 5% 17px;display:grid;grid-template-columns:.92fr 1.08fr;align-items:center;gap:6%;background:radial-gradient(ellipse at 85% 60%,#f1e8da 0,transparent 60%)}
+#utsav-floral .uf-intro{padding-block:8px}
+#utsav-floral .uf-intro h1{font:400 clamp(40px,6.8cqw,76px)/.98 var(--serif);letter-spacing:-.056em}
+#utsav-floral .uf-intro h1 em{color:var(--plum);font-weight:400}
+#utsav-floral .uf-intro p{color:var(--soft);font-size:clamp(13px,1.55cqw,16px);max-width:36ch;margin-top:15px}
+#utsav-floral .uf-portrait{margin:5px 7px 4px 0;height:clamp(158px,23cqw,238px);position:relative}
+#utsav-floral .uf-portrait:before{content:'';position:absolute;inset:-5px -6px 4px 6px;border:1px solid #b3976b;border-radius:130px 100px 12px 12px}
+#utsav-floral .uf-arch{position:absolute;inset:0;border-radius:130px 100px 10px 10px;background-position:center 47%;background-size:cover}
+#utsav-floral .uf-court{background-image:var(--court)}
+#utsav-floral .uf-hall{background-image:var(--hall)}
+#utsav-floral .uf-large{position:absolute;bottom:-6px;left:-18px;font-size:54px;border-radius:50%;background:var(--cream);box-shadow:0 0 0 4px var(--cream)}
+#utsav-floral .uf-form{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1.16fr) minmax(0,1fr) auto;align-items:stretch;gap:5px;padding:6px;margin:10px 5% 25px;background:linear-gradient(118deg,#fffdf7,#f4ece5);border:1px solid #ceb9a4;box-shadow:inset 0 0 0 2px #fffaf2,0 6px 18px -9px #63374744;border-radius:16px}
+#utsav-floral .uf-form label{display:grid;gap:4px;min-width:0}
+#utsav-floral .uf-form .uf-field{position:relative;min-height:59px;padding:8px 27px 29px 12px;border:1px solid #e7dcd2;border-radius:10px;align-content:center;background:#fffdf8;transition:border-color .15s,background .15s}
+#utsav-floral .uf-form .uf-field:after{content:'';position:absolute;right:13px;top:55%;width:6px;height:6px;border:solid #785366;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+#utsav-floral .uf-form label>span{display:flex;align-items:center;gap:6px;color:#775961;font-size:11px;font-weight:600;letter-spacing:.065em}
+#utsav-floral .uf-form label>span svg{width:14px;height:14px;color:#865564;stroke-width:1.7}
+#utsav-floral .uf-form .uf-field:focus-within{outline:2px solid #80546d;outline-offset:1px;background:#fff}
+#utsav-floral .uf-form select{appearance:none;color:var(--ink);background:transparent;border:0;border-radius:8px;padding:25px 23px 6px 12px;position:absolute;inset:0;width:100%;height:100%;min-width:0;cursor:pointer;font-size:14px;font-weight:600;outline:0}
+#utsav-floral .uf-form .uf-field:hover{border-color:#c6a8ad}
+#utsav-floral .uf-form .uf-primary{border-radius:10px;padding-inline:18px;background:linear-gradient(135deg,#743c57,#522339);box-shadow:inset 0 1px 0 #ffffff26}
+#utsav-floral .uf-form .uf-primary:hover{background:#50233b}
+#utsav-floral .uf-form input{width:100%;min-width:0;max-width:220px;color:var(--ink);background:#fffdf8;border:1px solid #cdb8bd;border-radius:7px;padding:6px}
+#utsav-floral .uf-date{min-width:0}
+#utsav-floral .uf-site .uf-primary{background:var(--plum);color:#fff;border:0;border-radius:8px;min-height:40px;padding:8px 16px;font-size:14px;font-weight:600}
+#utsav-floral .uf-section,#utsav-floral .uf-detail{padding:0 5% 26px}
+#utsav-floral .uf-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 13px;flex-wrap:wrap}
+#utsav-floral .uf-heading h2,#utsav-floral .uf-detail h2{font:400 clamp(25px,3.3cqw,36px)/1.1 var(--serif);letter-spacing:-.04em}
+#utsav-floral .uf-sub,#utsav-floral .uf-place,#utsav-floral .uf-terms,#utsav-floral .uf-description{color:var(--soft)}
+#utsav-floral .uf-sub{font-size:12px}
+#utsav-floral .uf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#utsav-floral .uf-card{position:relative;border:1px solid var(--line);background:#fffdf8;border-radius:12px;overflow:hidden}
+#utsav-floral .uf-open{width:100%;height:100%;padding:0;text-align:left;background:transparent;border:0;display:block}
+#utsav-floral .uf-cover{display:block;width:100%;height:clamp(114px,15cqw,168px);background-size:cover;background-position:center}
+#utsav-floral .uf-card-copy{display:grid;gap:3px;padding:12px 15px}
+#utsav-floral .uf-place{font-size:12px}
+#utsav-floral .uf-name{font:400 clamp(19px,2.5cqw,27px)/1.17 var(--serif);letter-spacing:-.035em}
+#utsav-floral .uf-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;margin-top:6px;color:var(--soft);font-size:12px}
+#utsav-floral .uf-price strong{color:var(--plum);font-size:18px;font-weight:650;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+#utsav-floral .uf-save{position:absolute;right:9px;top:9px;width:40px;height:40px;display:grid;place-items:center;border-radius:100%;background:#fffdf7;color:var(--plum);border:1px solid #d8cabc}
+#utsav-floral .uf-save[aria-pressed=true]{background:var(--plum);color:white;border-color:var(--plum)}
+#utsav-floral .uf-save[aria-pressed=true] svg{fill:currentColor}
+#utsav-floral .uf-empty{border-block:1px solid var(--line);padding:20px 0}
+#utsav-floral .uf-empty button{margin-top:12px}
+#utsav-floral .uf-detail{padding-top:11px}
+#utsav-floral .uf-text{border:0;background:none;color:var(--plum);padding:6px 0 13px}
+#utsav-floral .uf-details-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}
+#utsav-floral .uf-detail-photo{height:clamp(150px,23cqw,250px);background-size:cover;background-position:center;border-radius:50px 10px 10px 10px;margin-bottom:13px}
+#utsav-floral .uf-detail-name{margin:5px 0 9px!important}
+#utsav-floral .uf-package{background:#fffcf7;border:1px solid var(--line);border-radius:13px;padding:18px}
+#utsav-floral .uf-package h3{font:400 23px/1.15 var(--serif);letter-spacing:-.03em}
+#utsav-floral .uf-breakdown{padding:12px 0}
+#utsav-floral .uf-breakdown div{display:flex;justify-content:space-between;gap:10px;margin:5px 0}
+#utsav-floral .uf-total{border-top:1px solid var(--line);padding-top:9px;color:var(--plum);font-weight:650}
+#utsav-floral .uf-terms,#utsav-floral .uf-enquiry{font-size:13px}
+#utsav-floral .uf-package .uf-primary{margin-top:13px;width:100%}
+#utsav-floral .uf-enquiry{margin-top:12px;border-left:3px solid var(--gold);padding:3px 0 3px 10px}
+@container utsav (max-width:640px){
+ #utsav-floral .uf-form{grid-template-columns:1fr 1fr;align-items:stretch}
+ #utsav-floral .uf-details-grid{grid-template-columns:1fr;gap:15px}
+ #utsav-floral .uf-bar nav{gap:8px}
+ #utsav-floral .uf-intro p{margin-top:8px}
+}
+@container utsav (max-width:475px){
+ #utsav-floral .uf-bar{padding-block:8px}
+ #utsav-floral .uf-brand{font-size:23px;gap:5px}
+ #utsav-floral .uf-flower{font-size:24px}
+ #utsav-floral .uf-bar nav{gap:7px;font-size:12px}
+ #utsav-floral .uf-city svg,#utsav-floral .uf-shortlist svg{display:none}
+ #utsav-floral .uf-shortlist{padding:5px 7px;gap:4px;min-height:44px}
+ #utsav-floral .uf-hero{grid-template-columns:1.05fr .95fr;padding-top:17px;padding-bottom:9px;gap:9px}
+ #utsav-floral .uf-intro h1{font-size:clamp(31px,8.8cqw,40px)}
+ #utsav-floral .uf-portrait{height:136px}
+ #utsav-floral .uf-large{font-size:32px;left:-6px}
+ #utsav-floral .uf-form{padding:6px;margin:8px 5% 18px;gap:5px}
+ #utsav-floral .uf-form .uf-occasion,#utsav-floral .uf-form .uf-primary{grid-column:1/-1}
+ #utsav-floral .uf-form .uf-primary{order:1}
+ #utsav-floral .uf-form :is(select,input){font-size:16px}
+ #utsav-floral .uf-form input{min-height:44px}
+ #utsav-floral .uf-site .uf-primary{min-height:44px;padding:6px 9px}
+ #utsav-floral .uf-grid{grid-template-columns:1fr;gap:13px}
+ #utsav-floral .uf-cover{height:142px}
+ #utsav-floral .uf-heading{margin-bottom:9px}
+ #utsav-floral .uf-save{width:44px;height:44px}
+}
+#utsav-floral .uf-form{position:relative;z-index:2}
+#utsav-floral .uf-form .uf-field{display:grid;gap:4px;min-width:0}
+#utsav-floral .uf-field>.uf-field-caption{display:flex;align-items:center;gap:6px;color:#775961;font-size:11px;font-weight:600;letter-spacing:.065em}
+#utsav-floral .uf-field-caption svg{width:14px;height:14px;color:#865564}
+#utsav-floral .uf-field .uf-picker{position:absolute;inset:0;width:100%;border:0;border-radius:9px;padding:25px 25px 5px 12px;text-align:left;background:transparent;color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#utsav-floral .uf-field:has(.uf-picker[aria-expanded=true]){background:#fbf0f2;border-color:#aa8491;box-shadow:0 0 0 1px #c6a5b16b}
+#utsav-floral .uf-field:has(.uf-picker[aria-expanded=true]):after{transform:rotate(225deg);top:58%}
+#utsav-floral .uf-options{position:absolute;z-index:5;box-sizing:border-box;padding:6px;background:#fffbf5;border:1px solid #d9c5b6;border-radius:14px;box-shadow:0 12px 28px -9px #4d28374d,0 2px 6px #4d283711;overflow-y:auto;overscroll-behavior:contain}
+#utsav-floral .uf-option{display:grid;grid-template-columns:28px 1fr 17px;align-items:center;gap:9px;min-height:44px;padding:6px 10px;border-radius:8px;color:#46313c;font-size:14px;line-height:1.25;cursor:pointer}
+#utsav-floral .uf-option+.uf-option{margin-top:2px}
+#utsav-floral .uf-option-icon{width:28px;height:28px;display:grid;place-items:center;color:#886448;background:#f4ebdd;border-radius:9px}
+#utsav-floral .uf-option-icon svg{width:15px;height:15px;stroke-width:1.6}
+#utsav-floral .uf-option[aria-selected=true]{background:#f1e4e8;color:var(--plum);font-weight:600}
+#utsav-floral .uf-option[aria-selected=true] .uf-option-icon{background:#e8d4dc;color:var(--plum)}
+#utsav-floral .uf-option.is-active{box-shadow:inset 0 0 0 1px #c9a6b4;background:#f6eced}
+#utsav-floral .uf-option .uf-tick{visibility:hidden;color:var(--plum)}
+#utsav-floral .uf-option[aria-selected=true] .uf-tick{visibility:visible}
+#utsav-floral .uf-calendar{position:absolute;top:calc(100% + 7px);left:clamp(0px,30%,calc(100% - 334px));width:min(334px,100%);z-index:6;padding:15px;background:#fffbf5;border:1px solid #d9c5b6;border-radius:16px;box-shadow:0 14px 34px -10px #4d283744}
+#utsav-floral .uf-site:has(.uf-calendar:not([hidden])) .uf-section{min-height:370px}
+#utsav-floral .uf-cal-head,#utsav-floral .uf-cal-nav,#utsav-floral .uf-cal-foot{display:flex;align-items:center;justify-content:space-between;gap:5px}
+#utsav-floral .uf-calendar button{border:0;border-radius:9px;background:transparent;padding:0}
+#utsav-floral .uf-calendar .uf-cal-period{display:flex;align-items:center;gap:10px;text-align:left;color:var(--plum);font:400 23px/1.2 var(--serif);letter-spacing:-.035em;min-height:38px;padding:0 4px}
+#utsav-floral .uf-cal-period:not(:disabled):after{content:'';width:6px;height:6px;border:solid #956a7a;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-top:-3px}
+#utsav-floral .uf-cal-nav button{width:36px;height:36px;border:1px solid #e5d7ca;color:var(--plum);background:#fffdf8;font:24px/1 Georgia,serif}
+#utsav-floral .uf-cal-week,#utsav-floral .uf-cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;gap:2px}
+#utsav-floral .uf-cal-week{margin:12px 0 5px;color:#796367;font-size:11px;font-weight:600}
+#utsav-floral .uf-cal-grid{padding-block:3px}
+#utsav-floral .uf-cal-grid.uf-periods{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:12px 0 6px}
+#utsav-floral .uf-cal-grid button{position:relative;min-height:37px;color:#3e3036;font-size:14px;font-variant-numeric:tabular-nums}
+#utsav-floral .uf-cal-grid.uf-periods button{min-height:43px;background:#f7f0e8}
+#utsav-floral .uf-calendar button:not(:disabled):hover{background:#f3e4e8;color:var(--plum)}
+#utsav-floral .uf-cal-grid button[aria-current=date]:after{content:'';position:absolute;bottom:4px;left:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:currentColor}
+#utsav-floral .uf-calendar .uf-cal-grid button[aria-pressed=true]{background:var(--plum);color:#fff}
+#utsav-floral .uf-calendar button:disabled{color:#b9adb0;cursor:default}
+#utsav-floral .uf-calendar .uf-cal-period:disabled{color:var(--plum)}
+#utsav-floral .uf-cal-foot{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+#utsav-floral .uf-cal-foot button{min-height:36px;padding:6px 9px;color:var(--plum);font-size:13px}
+#utsav-floral .uf-cal-foot button:last-child{border:1px solid #dcbdc8;border-radius:18px}
+@container utsav (max-width:640px){
+ #utsav-floral .uf-calendar{position:static;grid-column:1/-1;width:100%;padding:10px;border-radius:10px;box-shadow:none}
+ #utsav-floral .uf-cal-grid button{min-height:42px}
+ #utsav-floral .uf-site:has(.uf-calendar:not([hidden])) .uf-section{min-height:0}
+}

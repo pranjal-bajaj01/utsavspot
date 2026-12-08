@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Illustrative garden pavilion tour · UtsavSpot</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{font:16px/1.45 system-ui,-apple-system,sans-serif;color:#342724;background:#fffaf7}
+main{height:100%;min-height:275px;display:grid;grid-template-rows:auto minmax(160px,1fr) auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px}
+header{border-bottom:1px solid #e7dcd7}strong{font-family:Georgia,serif;font-size:clamp(17px,2vw,23px);font-weight:500}
+.tabs,.spots{display:flex;align-items:center;gap:3px}.tabs{padding:3px;border:1px solid #e4d6d0;background:#f7eee9;border-radius:24px}
+button{font:600 .85rem/1.2 system-ui;cursor:pointer;border-radius:18px;border:1px solid transparent;background:transparent;color:#5a3c42;padding:8px 12px}.tabs button[aria-pressed=true]{background:#74374c;color:#fff}.spots button{border-color:#e4d5d0;white-space:nowrap;color:#56343a}.spots button[aria-pressed=true]{border-color:#985c6d;background:#f5e7e9;color:#652f43}
+:focus-visible{outline:3px solid #bd596f;outline-offset:2px}
+.frame{position:relative;overflow:hidden;background:#332b38}.scene{display:block;width:100%;height:100%;object-fit:contain;touch-action:none;cursor:grab;outline-offset:-3px}.scene.dragging{cursor:grabbing}
+video{width:100%;height:100%;display:block;object-fit:contain;position:absolute;inset:0;background:#251e23}
+.note,.location{pointer-events:none;position:absolute;border-radius:20px;background:#2e252ccb;color:#fff;padding:5px 11px;font:500 .76rem/1.3 system-ui}.note{top:12px;left:12px}.location{bottom:12px;right:12px}
+footer{flex-wrap:wrap;min-height:44px;border-top:1px solid #e3d7ce}footer span{font-size:.8rem;color:#69555a}
+[hidden]{display:none!important}
+@media(max-width:560px){header,footer{gap:6px;padding:7px 8px}.tabs button,.spots button{font-size:.78rem;padding:7px 9px}.note,.location{font-size:.7rem}.location{bottom:8px;right:8px}.note{top:8px;left:8px}}
+@media(max-width:400px){strong{font-size:15px}.tabs button{padding:7px}.spots button{padding:6px 8px}}
+</style></head>
+<body><main><header><strong>Garden pavilion</strong><div class="tabs" aria-label="Tour format"><button id="panTab" type="button" aria-pressed="true">360° view</button><button id="clipTab" type="button" aria-pressed="false">Walkthrough</button></div></header>
+<div class="frame"><canvas id="scene" class="scene" tabindex="0" aria-label="Illustrated garden pavilion. Drag horizontally or use the left and right arrow keys to rotate. Use the preset view buttons below to jump to a landmark.">Illustrated 360° garden pavilion with a stage, dining lawn and entrance. Select Walkthrough to play the video.</canvas>
+<video id="clip" hidden controls playsinline preload="metadata" poster="walkthrough-poster.webp" aria-label="Silent illustrative walkthrough of the garden pavilion stage, dining lawn and entrance"><source src="garden-walkthrough.webm" type="video/webm">Your browser does not support this walkthrough.</video>
+<span class="note">Illustrative venue</span><span id="location" class="location">Floral stage</span></div>
+<footer><div class="spots" id="spots" aria-label="Choose a view"><button type="button" data-point="590" aria-pressed="true">Floral stage</button><button type="button" data-point="1780" aria-pressed="false">Dining lawn</button><button type="button" data-point="2960" aria-pressed="false">Entrance</button></div><span id="hint">Drag to look around · use ← → keys</span></footer>
+</main>
+<script>
+const scene=document.getElementById('scene');
+const clip=document.getElementById('clip');
+const ctx=scene.getContext('2d');
+const panorama=new Image();
+const visits=Array.from(document.querySelectorAll('[data-point]'));
+const W=4800,H=900;
+let center=590;
+let drag=null, sourceWidth=1000;
+const wrap=x=>(x%W+W)%W;
+const nearest=(a,b)=>Math.min(wrap(a-b),wrap(b-a));
+function paint(){
+ if(!panorama.complete||!panorama.naturalWidth||scene.hidden)return;
+ const box=scene.getBoundingClientRect(),ratio=Math.min(devicePixelRatio||1,2);
+ const w=Math.max(1,Math.round(box.width*ratio)),h=Math.max(1,Math.round(box.height*ratio));
+ if(scene.width!==w||scene.height!==h){scene.width=w;scene.height=h}
+ sourceWidth=Math.min(2000,Math.max(650,Math.min(H*w/h,1120*w/h)));
+ const srcH=Math.min(H,sourceWidth*h/w), finalW=Math.min(W,srcH*w/h), sourceTop=(H-srcH)*.48;
+ sourceWidth=finalW;
+ const start=wrap(center-finalW/2), first=Math.min(finalW,W-start),part=w*first/finalW;
+ ctx.drawImage(panorama,start,sourceTop,first,srcH,0,0,part,h);
+ if(first<finalW)ctx.drawImage(panorama,0,sourceTop,finalW-first,srcH,part,0,w-part,h);
+ let found=visits.find(b=>nearest(center,Number(b.dataset.point))<285);
+ visits.forEach(b=>b.setAttribute('aria-pressed',String(b===found)));
+ document.getElementById('location').textContent=found?found.textContent:'Garden view';
+}
+function move(px){center=wrap(center+px);paint()}
+function view(video){
+ scene.hidden=video;clip.hidden=!video;document.getElementById('spots').hidden=video;document.getElementById('location').hidden=video;
+ document.getElementById('panTab').setAttribute('aria-pressed',String(!video));
+ document.getElementById('clipTab').setAttribute('aria-pressed',String(video));
+ document.getElementById('hint').textContent=video?'Silent walkthrough of the sample pavilion':'Drag to look around · use ← → keys';
+ if(!video){clip.pause();paint()}
+}
+document.getElementById('panTab').onclick=()=>view(false);
+document.getElementById('clipTab').onclick=()=>view(true);
+visits.forEach(b=>b.onclick=()=>{center=Number(b.dataset.point);paint()});
+scene.addEventListener('pointerdown',e=>{drag={x:e.clientX,id:e.pointerId};scene.setPointerCapture(e.pointerId);scene.classList.add('dragging');scene.focus({preventScroll:true})});
+scene.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;move((drag.x-e.clientX)*sourceWidth/Math.max(scene.clientWidth,1));drag.x=e.clientX});
+for(const evt of ['pointerup','pointercancel','lostpointercapture'])scene.addEventListener(evt,()=>{drag=null;scene.classList.remove('dragging')});
+scene.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move((e.key==='ArrowLeft'?-1:1)*(e.shiftKey?280:65))}else if(e.key==='Home'){e.preventDefault();center=590;paint()}});
+panorama.onload=paint;panorama.src='garden-panorama.webp';new ResizeObserver(paint).observe(scene);
+const selectInitialView=()=>view(location.hash==='#video'||new URLSearchParams(location.search).get('view')==='video'); addEventListener('hashchange',selectInitialView); selectInitialView();
+</script></body></html>

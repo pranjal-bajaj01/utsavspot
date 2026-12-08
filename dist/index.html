@@ -1,0 +1,43 @@
+<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#602d46"><meta name="description" content="Explore Ghaziabad celebration spaces, tour venues and plan your sample booking with UtsavSpot."><title>UtsavSpot — Celebration venues in Ghaziabad</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="site.css"><script defer src="icons.js"></script><script defer src="model.js"></script><script defer src="app.js"></script><script defer src="discovery.js"></script></head><body><div id="utsav-floral">
+  <div class="uf-site" aria-label="UtsavSpot Modern floral">
+    <header class="uf-bar">
+      <button class="uf-brand" type="button" data-go="home" aria-label="UtsavSpot home"><span class="uf-flower" aria-hidden="true"></span>UtsavSpot</button>
+      <nav aria-label="Venue navigation"><button type="button" class="nav-action" data-app="trips">My events</button><button type="button" class="nav-action" data-app="partners">Partner desk</button><span class="uf-city"><i data-lucide="map-pin" aria-hidden="true"></i> Ghaziabad</span><button type="button" class="uf-shortlist" data-go="saved"><i data-lucide="bookmark" aria-hidden="true"></i> Shortlist <span class="uf-count">0</span></button></nav>
+    </header>
+    <main id="main-content">
+      <div id="uf-discover">
+        <div class="uf-hero">
+          <div class="uf-intro"><h1>Find a place<br>to <em>celebrate.</em></h1><p>Tour the space, compare full packages and reserve a date for your celebration in Ghaziabad.</p></div>
+          <div class="uf-portrait"><div class="uf-arch uf-court" role="img" aria-label="Illustrative courtyard set for an evening celebration"></div><button class="tour-tag" type="button" data-app="tour">◉ &nbsp; Explore 360°</button><span class="uf-flower uf-large" aria-hidden="true"></span></div>
+        </div>
+        <form class="uf-form" aria-label="Search venues">
+          <label class="uf-field uf-occasion"><span><i data-lucide="flower-2" aria-hidden="true"></i>Occasion</span><select name="occasion"><option>Any occasion</option><option>Wedding &amp; engagement</option><option>Birthday</option><option>Anniversary</option><option>Office event</option></select></label>
+          <div class="uf-field uf-date"><span class="uf-field-caption"><i data-lucide="calendar-days" aria-hidden="true"></i>Event date</span><button id="uf-date-open" type="button" class="uf-picker" aria-haspopup="dialog" aria-expanded="false" aria-controls="uf-calendar" aria-label="Event date, flexible">I'm flexible</button><input type="hidden" name="date"></div>
+          <label class="uf-field"><span><i data-lucide="users" aria-hidden="true"></i>Guests</span><select name="guests"><option value="50">50 guests</option><option value="100">100 guests</option><option value="150">150 guests</option><option value="200">200 guests</option><option value="250">250 guests</option></select></label>
+          <button class="uf-primary" type="submit"><i data-lucide="search" aria-hidden="true"></i> Find venues</button>
+          <div id="uf-calendar" class="uf-calendar" role="dialog" aria-label="Choose an event date" hidden>
+            <div class="uf-cal-head"><button type="button" class="uf-cal-period" aria-label="Choose month and year"></button><div class="uf-cal-nav"><button type="button" data-step="-1" aria-label="Previous month">‹</button><button type="button" data-step="1" aria-label="Next month">›</button></div></div>
+            <div class="uf-cal-week" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+            <div class="uf-cal-grid"></div>
+            <div class="uf-cal-foot"><button type="button" data-cal="today">Go to today</button><button type="button" data-cal="flex">I'm flexible</button></div>
+          </div>
+        </form>
+      </div>
+      <section id="uf-list" class="uf-section" aria-label="Venue listings">
+        <div class="uf-heading"><h2 id="uf-results-title">Venues to explore</h2><span id="uf-results-meta" class="uf-sub"></span></div>
+        <div class="browse-tools"><label>Neighbourhood <select id="area"><option>All areas</option><option>Indirapuram</option><option>Vaishali</option></select></label><label>Package budget <select id="budget"><option value="0">Any budget</option><option value="80000">Up to ₹80,000</option><option value="150000">Up to ₹1.5 lakh</option><option value="400000">Up to ₹4 lakh</option></select></label></div><div class="uf-grid" id="uf-cards"></div>
+        <div class="uf-empty" id="uf-empty" hidden><p></p><button type="button" class="uf-secondary"></button></div>
+        <span class="sr-only" id="uf-live" aria-live="polite"></span>
+      </section>
+      <section class="uf-detail" id="uf-detail" aria-label="Venue details" hidden>
+        <button class="uf-text" id="uf-back" type="button">← Back to venues</button>
+        <div class="uf-details-grid">
+          <div><div class="uf-detail-photo" role="img"></div><p class="uf-place"></p><h2 class="uf-detail-name"></h2><p class="uf-description"></p><div id="room-extras"></div></div>
+          <div class="uf-package"><h3>Your package estimate</h3><div class="uf-breakdown"></div><p class="uf-terms">Includes taxes. The venue manager would confirm the date, deposit and cancellation terms before payment.</p><button type="button" class="uf-primary" id="uf-request">See dates &amp; packages</button><div id="uf-enquiry" class="uf-enquiry" role="status" hidden></div></div>
+        </div>
+      </section>
+    </main>
+    <footer><div><strong>UtsavSpot</strong><span>Ghaziabad · Delhi NCR</span></div><button type="button" data-app="how">How it works</button><button type="button" data-app="help">Concierge</button><button type="button" data-app="partners">For venues &amp; vendors</button><p>Interactive demo · Illustrative venues, prices and tours. Bookings stay on this device.</p></footer>
+    <dialog id="desk"><div class="dialog-head"><span id="desk-label">UtsavSpot</span><button type="button" id="desk-close" aria-label="Close panel">✕</button></div><div id="desk-body"></div></dialog>
+  </div>
+</div></body></html>
