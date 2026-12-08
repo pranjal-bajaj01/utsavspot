@@ -2,13 +2,13 @@
   <div class="uf-site" aria-label="UtsavSpot Modern floral">
     <header class="uf-bar">
       <button class="uf-brand" type="button" data-go="home" aria-label="UtsavSpot home"><span class="uf-flower" aria-hidden="true"></span>UtsavSpot</button>
-      <nav aria-label="Venue navigation"><button type="button" class="nav-action" data-app="trips">My events</button><button type="button" class="nav-action" data-app="partners">Partner desk</button><span class="uf-city"><i data-lucide="map-pin" aria-hidden="true"></i> Ghaziabad</span><button type="button" class="uf-shortlist" data-go="saved"><i data-lucide="bookmark" aria-hidden="true"></i> Shortlist <span class="uf-count">0</span></button></nav>
+      <nav aria-label="Venue navigation"><button type="button" class="nav-tour" data-app="tour">360° tour</button><button type="button" class="nav-action" data-app="trips">My events</button><button type="button" class="nav-action" data-app="partners">Partner desk</button><span class="uf-city"><i data-lucide="map-pin" aria-hidden="true"></i> Ghaziabad</span><button type="button" class="uf-shortlist" data-go="saved"><i data-lucide="bookmark" aria-hidden="true"></i> Shortlist <span class="uf-count">0</span></button></nav>
     </header>
     <main id="main-content">
       <div id="uf-discover">
         <div class="uf-hero">
           <div class="uf-intro"><h1>Find a place<br>to <em>celebrate.</em></h1><p>Tour the space, compare full packages and reserve a date for your celebration in Ghaziabad.</p></div>
-          <div class="uf-portrait"><div class="uf-arch uf-court" role="img" aria-label="Illustrative courtyard set for an evening celebration"></div><button class="tour-tag" type="button" data-app="tour">◉ &nbsp; Explore 360°</button><span class="uf-flower uf-large" aria-hidden="true"></span></div>
+          <div class="uf-portrait"><div class="uf-arch uf-court" role="img" aria-label="Illustrative courtyard set for an evening celebration"></div><button class="hero-photos" type="button" data-app="photos">View venue photos</button><span class="uf-flower uf-large" aria-hidden="true"></span></div>
         </div>
         <form class="uf-form" aria-label="Search venues">
           <label class="uf-field uf-occasion"><span><i data-lucide="flower-2" aria-hidden="true"></i>Occasion</span><select name="occasion"><option>Any occasion</option><option>Wedding &amp; engagement</option><option>Birthday</option><option>Anniversary</option><option>Office event</option></select></label>
@@ -26,14 +26,14 @@
       </div>
       <section id="uf-list" class="uf-section" aria-label="Venue listings">
         <div class="uf-heading"><h2 id="uf-results-title">Venues to explore</h2><span id="uf-results-meta" class="uf-sub"></span></div>
-        <div class="browse-tools"><label>Neighbourhood <select id="area"><option>All areas</option><option>Indirapuram</option><option>Vaishali</option></select></label><label>Package budget <select id="budget"><option value="0">Any budget</option><option value="80000">Up to ₹80,000</option><option value="150000">Up to ₹1.5 lakh</option><option value="400000">Up to ₹4 lakh</option></select></label></div><div class="uf-grid" id="uf-cards"></div>
+        <div class="browse-tools"><label>Wedding format<select id="wedding-format"><option value="">All formats</option><option>One-day wedding</option><option>Destination wedding</option></select></label><label>Neighbourhood <select id="area"><option>All areas</option><option>Indirapuram</option><option>Vaishali</option></select></label><label>Package budget <select id="budget"><option value="0">Any budget</option><option value="80000">Up to ₹80,000</option><option value="150000">Up to ₹1.5 lakh</option><option value="400000">Up to ₹4 lakh</option></select></label></div><div class="uf-grid" id="uf-cards"></div>
         <div class="uf-empty" id="uf-empty" hidden><p></p><button type="button" class="uf-secondary"></button></div>
         <span class="sr-only" id="uf-live" aria-live="polite"></span>
       </section>
       <section class="uf-detail" id="uf-detail" aria-label="Venue details" hidden>
         <button class="uf-text" id="uf-back" type="button">← Back to venues</button>
         <div class="uf-details-grid">
-          <div><div class="uf-detail-photo" role="img"></div><p class="uf-place"></p><h2 class="uf-detail-name"></h2><p class="uf-description"></p><div id="room-extras"></div></div>
+          <div><div class="venue-media-links" aria-label="Venue media"><button type="button" id="room-tour">360° tour</button><button type="button" id="room-photos">Photos</button><button type="button" id="room-video">Watch video</button></div><button class="uf-detail-photo detail-image" id="room-image" type="button" aria-label="Open venue photo gallery"></button><p class="uf-place"></p><h2 class="uf-detail-name"></h2><p class="uf-description"></p><div id="room-extras"></div></div>
           <div class="uf-package"><h3>Your package estimate</h3><div class="uf-breakdown"></div><p class="uf-terms">Includes taxes. The venue manager would confirm the date, deposit and cancellation terms before payment.</p><button type="button" class="uf-primary" id="uf-request">See dates &amp; packages</button><div id="uf-enquiry" class="uf-enquiry" role="status" hidden></div></div>
         </div>
       </section>

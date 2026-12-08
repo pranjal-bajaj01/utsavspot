@@ -95,3 +95,21 @@ footer p{width:100%;margin:0}footer button{background:none;border:0;padding:8px 
  .tour-frame{height:480px}
 }
 @media(max-width:440px){#utsav-floral .uf-bar nav{gap:6px}#utsav-floral .uf-bar{justify-content:center}#utsav-floral .uf-brand{margin-right:auto}.nav-action{font-size:12px!important}.uf-shortlist{font-size:12px!important}.browse-tools{gap:6px}.browse-tools label{flex-wrap:wrap}.pair{grid-template-columns:1fr}.uf-large{display:none!important}}
+.nav-tour,.venue-media-links button,.media-nav button,.film-choice button,.hero-photos{font:inherit;cursor:pointer}
+#utsav-floral .nav-tour,#utsav-floral .venue-media-links button:first-child{color:#fffaf3;background:#602d46;border:1px solid #602d46}
+.nav-tour{min-height:38px;padding:6px 15px;border-radius:22px;white-space:nowrap}
+.hero-photos{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);border:1px solid #e4d5cb;color:#502c3c;background:#fffaf3f2;padding:7px 16px;border-radius:20px;white-space:nowrap}
+.venue-media-links,.media-nav,.film-choice,.media-thumbs{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.venue-media-links{margin:2px 0 12px}
+.venue-media-links button,.media-nav button,.film-choice button{min-height:40px;border-radius:25px;background:#fffdf8;color:#603b4c;border:1px solid #d9c4bd;padding:7px 16px}
+.detail-image{display:block;width:100%;border:0;cursor:zoom-in!important}
+.wedding-types{color:#735365;font-size:13px;margin-top:4px}
+.media-nav{border-bottom:1px solid #e4d4c7;padding-bottom:12px;margin:0 0 15px}
+#desk .media-nav button[aria-pressed=true],#desk .film-choice button[aria-pressed=true]{background:#602d46;color:#fffaf5;border-color:#602d46}
+.media-photo{margin:0}.media-photo>img,.venue-film{display:block;width:100%;height:clamp(200px,45vh,420px);object-fit:contain;background:#261f24;border-radius:12px}
+.media-photo figcaption{font-size:14px;color:#715d65;margin:7px 0 11px}
+.media-thumbs button{display:flex;align-items:center;gap:8px;background:#fffaf5;border:1px solid #dcccbf;border-radius:8px;padding:4px 10px 4px 4px;color:#563241;cursor:pointer}
+.media-thumbs button[aria-pressed=true]{border-color:#87586e;background:#f4e7eb}
+.media-thumbs img{width:48px;height:36px;object-fit:cover;border-radius:5px}
+.film-choice{margin-bottom:10px}
+@media(max-width:700px){#utsav-floral .uf-bar{justify-content:space-between}.uf-bar nav{flex-wrap:wrap}.nav-tour{min-height:36px;padding:6px 11px}.media-nav button,.venue-media-links button,.film-choice button{padding:6px 11px}.media-thumbs button{font-size:13px}.hero-photos{font-size:12px;padding:6px 9px}}

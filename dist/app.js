@@ -9,13 +9,17 @@ window.UtsavUI = (() => {
   const dataStatus=b=>b.status==='On hold'&&b.expires<=Date.now()?'Expired':b.status;
   const rooms=()=>M.venues.map(v=>'<option value="'+v.id+'">'+v.name+'</option>').join('');
   let actions={},scope='',selectedPartner=M.venues[0].id,partnerDay=M.today();
+  function reveal(element){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!element?.animate)return;
+    element.animate([{opacity:.35,transform:'translateY(9px)'},{opacity:1,transform:'translateY(0)'}],{duration:230,easing:'cubic-bezier(.22,.74,.25,1)'});
+  }
   function panel(section,title,html,handlers={}){
     scope=section;actions=handlers;
     document.querySelector('#desk-label').textContent=section;
     dlg.setAttribute('aria-labelledby','desk-title');
     body.innerHTML='<h2 id="desk-title">'+esc(title)+'</h2>'+html+'<p class="panel-error" role="alert" hidden></p>';
     if(!dlg.open)dlg.showModal();
-    dlg.scrollTop=0;queueMicrotask(()=>window.utsavPickers(body));
+    dlg.scrollTop=0;reveal(body);queueMicrotask(()=>window.utsavPickers(body));
   }
   async function run(fn){
     try{await fn();}catch(e){const el=q('.panel-error');if(el){el.hidden=false;el.textContent=e.message||'Please try again.';}}
@@ -24,20 +28,40 @@ window.UtsavUI = (() => {
   document.querySelector('#desk-close').onclick=()=>dlg.close();
   dlg.addEventListener('click',e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close();}});
   dlg.addEventListener('close',()=>window.dispatchEvent(new Event('utsav-change')));
-  function tour(){
-    panel('Virtual visit','Walk through the pavilion','<iframe class="tour-frame" title="Illustrative venue tour and walkthrough video" src="tour/index.html" allowfullscreen></iframe><p class="hint">Illustrative pavilion shared by the sample listings. Each live partner would supply its own verified footage.</p>');
+  function media(mode='tour',v=null){
+    const images=[
+      {src:'assets/hall.jpg',title:'Banquet dining room',alt:'Illustrative indoor banquet with decorated tables beneath a draped ceiling'},
+      {src:'assets/court.jpg',title:'Courtyard at dusk',alt:'Illustrative courtyard and palace lit up for an evening celebration'}
+    ];
+    let photo=v?.photo==='uf-court'?1:0;
+    const nav='<nav class="media-nav" aria-label="Venue media">'+[['tour','360° tour'],['photos','Photos'],['video','Watch video']].map(([key,label])=>'<button type="button" data-act="'+key+'" aria-pressed="'+(mode===key)+'">'+label+'</button>').join('')+'</nav>';
+    let content='';
+    if(mode==='tour')content='<iframe class="tour-frame" title="Interactive 360 degree sample pavilion" src="tour/index.html" allowfullscreen></iframe><p class="hint">Illustrated garden pavilion. Drag the view or pick a landmark to look around.</p>';
+    if(mode==='photos')content='<figure class="media-photo"><img id="media-image"><figcaption id="media-caption"></figcaption></figure><div class="media-thumbs">'+images.map((image,i)=>'<button type="button" data-act="photo'+i+'" aria-label="View '+image.title+'"><img alt="" src="'+image.src+'"><span>'+image.title+'</span></button>').join('')+'</div>';
+    if(mode==='video')content='<div class="film-choice"><button type="button" data-act="film" aria-pressed="true">Banquet photo film</button><button type="button" data-act="walk" aria-pressed="false">Pavilion walkthrough</button></div><video class="venue-film" controls playsinline preload="metadata" poster="assets/hall.jpg" src="assets/banquet-film.mp4" aria-label="Banquet photo film"></video><p class="hint" id="film-info">A short film made from the sample banquet and courtyard photographs.</p>';
+    function showPhoto(i){photo=i;const im=q('#media-image');im.src=images[i].src;im.alt=images[i].alt;q('#media-caption').textContent=images[i].title+' · Sample venue imagery';body.querySelectorAll('.media-thumbs button').forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));reveal(im);}
+    function film(walk){
+      const video=q('video');video.pause();video.src=walk?'tour/garden-walkthrough.webm':'assets/banquet-film.mp4';video.poster=walk?'tour/walkthrough-poster.webp':'assets/hall.jpg';video.setAttribute('aria-label',walk?'Pavilion walkthrough':'Banquet photo film');video.load();
+      q('#film-info').textContent=walk?'A silent walkthrough of the illustrative garden pavilion.':'A short film made from the sample banquet and courtyard photographs.';
+      body.querySelectorAll('.film-choice button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.act===(walk?'walk':'film'))));
+    }
+    panel('Venue gallery',v?v.name:'Explore the venues',nav+content,{tour:()=>media('tour',v),photos:()=>media('photos',v),video:()=>media('video',v),photo0:()=>showPhoto(0),photo1:()=>showPhoto(1),film:()=>film(false),walk:()=>film(true)});
+    if(mode==='photos')showPhoto(photo);
   }
+  dlg.addEventListener('close',()=>{if(scope==='Venue gallery')body.replaceChildren();});
   function needDate(field){if(!field.value||field.value<M.today())throw Error('Choose today or a future date.');return field.value;}
   function visit(v,initial){
     panel('Concierge','Arrange a site visit','<p>'+v.name+' · '+v.area+'</p><form id="visit-form" class="stack"><label>Visit date<input name="day" type="date" min="'+M.today()+'" value="'+(initial&&initial>=M.today()?initial:M.addDays(M.today(),1))+'" required></label><label>Preferred time<select name="period"><option>11 am–noon</option><option>3–4 pm</option><option>5–6 pm</option></select></label><button class="primary">Request demo visit</button></form>');
     q('form').onsubmit=e=>{e.preventDefault();const f=e.currentTarget;run(async()=>{const day=needDate(f.elements.day),time=f.elements.period.value;await M.change(s=>{if(!s.visits.some(x=>x.venue===v.id&&x.day===day&&x.time===time))s.visits.unshift({venue:v.id,day,time,status:'Requested'});});trips();});};
   }
-  function plan(v,guests,date,occasion='Any occasion',initialShift=0){
-    const d={venue:v.id,guests,day:date&&date>=M.today()?date:M.addDays(M.today(),1),shift:initialShift,occasion:occasion==='Any occasion'?v.occasions[0]:occasion,menu:'Classic menu',extras:[]};
-    panel('Build your celebration',v.name,'<p class="lead">'+v.area+' · '+v.space+' · Up to '+v.cap+' guests</p><form id="plan" class="planner"><div class="planner-fields"><div class="pair"><label>Event date<input type="date" name="day" min="'+M.today()+'" value="'+d.day+'" required></label><label>Guests<input type="number" name="guests" min="1" max="'+v.cap+'" value="'+guests+'" required></label></div><label>Celebration<select name="occasion">'+v.occasions.map(x=>'<option'+(x===d.occasion?' selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label><fieldset><legend>Choose your shift</legend><div id="shifts"></div></fieldset><label>Catering<select name="menu"><option>Classic menu</option><option>Celebration menu</option></select></label><p class="hint">Classic includes a vegetarian buffet. Celebration adds a live counter and desserts for ₹250 per guest.</p><fieldset><legend>Vendor packages</legend>'+M.vendors.map(x=>'<label class="choice"><input type="checkbox" name="extra" value="'+x.id+'"><span>'+x.name+'<small>'+x.partner+'</small></span><b>'+money(x.price)+'</b></label>').join('')+'</fieldset></div><aside class="quote-panel"><h3>All-in quote</h3><div id="quote"></div><p class="hint">Sample package covers the selected room, menu and hours. Changes require a new quote.</p><button class="primary" id="hold"></button><p id="hold-note" class="hint"></p></aside></form>');
+  function plan(v,guests,date,occasion='Any occasion',initialShift=0,initialFormat=''){
+    const d={venue:v.id,guests,day:date&&date>=M.today()?date:M.addDays(M.today(),1),shift:initialShift,format:v.formats.includes(initialFormat)?initialFormat:v.formats[0],occasion:occasion==='Any occasion'?v.occasions[0]:occasion,menu:'Classic menu',extras:[]};
+    panel('Build your celebration',v.name,'<p class="lead">'+v.area+' · '+v.space+' · Up to '+v.cap+' guests</p><form id="plan" class="planner"><div class="planner-fields"><div class="pair"><label>Event date<input type="date" name="day" min="'+M.today()+'" value="'+d.day+'" required></label><label>Guests<input type="number" name="guests" min="1" max="'+v.cap+'" value="'+guests+'" required></label></div><label>Celebration<select name="occasion">'+v.occasions.map(x=>'<option'+(x===d.occasion?' selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label><div id="wedding-plan"><label>Wedding format<select name="weddingFormat">'+v.formats.map(fmt=>'<option'+(fmt===d.format?' selected':'')+'>'+fmt+'</option>').join('')+'</select></label><p id="format-note" class="hint"></p></div><fieldset><legend>Choose your shift</legend><div id="shifts"></div></fieldset><label>Catering<select name="menu"><option>Classic menu</option><option>Celebration menu</option></select></label><p class="hint">Classic includes a vegetarian buffet. Celebration adds a live counter and desserts for ₹250 per guest.</p><fieldset><legend>Vendor packages</legend>'+M.vendors.map(x=>'<label class="choice"><input type="checkbox" name="extra" value="'+x.id+'"><span>'+x.name+'<small>'+x.partner+'</small></span><b>'+money(x.price)+'</b></label>').join('')+'</fieldset></div><aside class="quote-panel"><h3>All-in quote</h3><div id="quote"></div><p class="hint">Sample package covers the selected room, menu and hours. Changes require a new quote.</p><button class="primary" id="hold"></button><p id="hold-note" class="hint"></p></aside></form>');
     const f=q('#plan'),sbox=q('#shifts');
     function refresh(){
       d.day=f.elements.day.value;d.guests=Number(f.elements.guests.value);d.menu=f.elements.menu.value;d.occasion=f.elements.occasion.value;
+      const wedding=d.occasion==='Wedding & engagement';q('#wedding-plan').hidden=!wedding;d.format=wedding?f.elements.weddingFormat.value:'';
+      q('#format-note').textContent=d.format==='Destination wedding'?'This quote reserves one event shift. Guest stays, transfers and additional functions are arranged separately.':'Choose a daytime or evening shift for your one-day celebration.';
       d.extras=[...f.querySelectorAll('[name=extra]:checked')].map(c=>c.value);
       if(!d.day||!f.checkValidity()){q('#hold').disabled=true;q('#quote').textContent='Enter a valid date and guest count.';return;}
       const state=M.read();
@@ -67,7 +91,7 @@ window.UtsavUI = (() => {
       'Settled':'The event is marked delivered. The balance and partner payouts have been settled in the demo.',
       'Cancelled':'Booking cancelled. Simulated refund: '+money(b.refund||0)+'. The shift is available again.',
       'Expired':'The hold expired. Pick an available shift to try again.'};
-    const handlers={back:()=>partner?partners():trips(),desk:()=>partners(),again:()=>plan(v,b.guests,b.day,b.occasion,b.shift)};
+    const handlers={back:()=>partner?partners():trips(),desk:()=>partners(),again:()=>plan(v,b.guests,b.day,b.occasion,b.shift,b.format)};
     const move=async action=>{await M.change(s=>M.transition(s,id,action));reservation(id,partner);};
     for(const action of ['token','confirm','settle','cancel'])handlers[action]=()=>move(action);
     let controls='';
@@ -77,13 +101,13 @@ window.UtsavUI = (() => {
     if(['Token held','On hold','Confirmed'].includes(t))controls+=button('Cancel demo booking','cancel');
     if(t==='Expired'||t==='Cancelled')controls+=button('Choose a shift','again');
     const milestones=t==='Cancelled'||t==='Expired'?'':'<ol class="milestones">'+['On hold','Token held','Confirmed','Settled'].map((x,i)=>'<li class="'+(i<=['On hold','Token held','Confirmed','Settled'].indexOf(t)?'done':'')+'">'+x+'</li>').join('')+'</ol>';
-    panel(partner?'Partner booking':'My events',v.name,'<p class="lead">'+esc(b.occasion)+' · '+M.fmt(b.day)+' · '+M.shifts[b.shift]+'</p><p class="ref">'+b.id+' · '+t+'</p>'+milestones+'<p>'+lines[t]+'</p><div class="summary">'+line('Menu & room · '+b.guests+' guests',money(qte.base))+line('Vendor packages',money(qte.addons))+line('Total including sample taxes',money(qte.total))+line('Booking token',money(qte.token))+line('Balance after token',money(qte.total-qte.token))+'</div>'+((t==='On hold'||t==='Token held'||t==='Confirmed')?'<p class="hint">Demo terms: cancellation before delivery returns the full token. No real money is collected.</p>':'')+(partner?'<h3>Settlement breakdown</h3>'+line('Venue payout',money(qte.venuePayout))+line('Vendor payout',money(qte.vendorPayout))+line('UtsavSpot gross earnings',money(qte.earnings))+line('Owner referral share included in venue payout',money(qte.share)):'')+'<div class="toolbar">'+controls+button(partner?'Back to partner desk':'My events','back')+'</div>',handlers);
+    panel(partner?'Partner booking':'My events',v.name,'<p class="lead">'+esc(b.format||b.occasion)+' · '+M.fmt(b.day)+' · '+M.shifts[b.shift]+'</p><p class="ref">'+b.id+' · '+t+'</p>'+milestones+'<p>'+lines[t]+'</p><div class="summary">'+line('Menu & room · '+b.guests+' guests',money(qte.base))+line('Vendor packages',money(qte.addons))+line('Total including sample taxes',money(qte.total))+line('Booking token',money(qte.token))+line('Balance after token',money(qte.total-qte.token))+'</div>'+((t==='On hold'||t==='Token held'||t==='Confirmed')?'<p class="hint">Demo terms: cancellation before delivery returns the full token. No real money is collected.</p>':'')+(partner?'<h3>Settlement breakdown</h3>'+line('Venue payout',money(qte.venuePayout))+line('Vendor payout',money(qte.vendorPayout))+line('UtsavSpot gross earnings',money(qte.earnings))+line('Owner referral share included in venue payout',money(qte.share)):'')+'<div class="toolbar">'+controls+button(partner?'Back to partner desk':'My events','back')+'</div>',handlers);
   }
   function trips(){
     const s=M.read(),handlers={browse:()=>dlg.close()},parts=[];
     if(s.events.length){parts.push('<h3>Bookings</h3>');s.events.forEach(b=>{handlers[b.id]=()=>reservation(b.id);parts.push('<article class="row-card"><div><strong>'+venue(b.venue).name+'</strong><small>'+M.fmt(b.day)+' · '+dataStatus(b)+'</small></div>'+button('View booking',b.id)+'</article>');});}
     if(s.visits.length){parts.push('<h3>Site visits</h3>');s.visits.forEach(v=>parts.push('<article class="row-card"><div><strong>'+venue(v.venue).name+'</strong><small>'+M.fmt(v.day)+' · '+v.time+' · '+v.status+'</small></div></article>'));}
-    if(s.waitlist.length){parts.push('<h3>Waitlist</h3>');s.waitlist.forEach((w,i)=>{const ready=M.status(s,w.venue,w.day,w.shift)==='Available';handlers['wait'+i]=()=>plan(venue(w.venue),w.guests,w.day,w.occasion,w.shift);parts.push('<article class="row-card"><div><strong>'+venue(w.venue).name+'</strong><small>'+M.fmt(w.day)+' · '+M.shifts[w.shift]+'</small></div>'+(ready?button('Claim reopened slot','wait'+i):'<span>Waiting</span>')+'</article>');});}
+    if(s.waitlist.length){parts.push('<h3>Waitlist</h3>');s.waitlist.forEach((w,i)=>{const ready=M.status(s,w.venue,w.day,w.shift)==='Available';handlers['wait'+i]=()=>plan(venue(w.venue),w.guests,w.day,w.occasion,w.shift,w.format);parts.push('<article class="row-card"><div><strong>'+venue(w.venue).name+'</strong><small>'+M.fmt(w.day)+' · '+M.shifts[w.shift]+'</small></div>'+(ready?button('Claim reopened slot','wait'+i):'<span>Waiting</span>')+'</article>');});}
     panel('Your celebration planner','My events',parts.length?parts.join(''):'<p>Your bookings, visit requests and waitlisted dates will appear here.</p>'+button('Explore venues','browse','primary'),handlers);
   }
   function partners(){
@@ -109,7 +133,7 @@ window.UtsavUI = (() => {
     const brief='Hello UtsavSpot, I would like help finding a celebration venue in Ghaziabad. My occasion, date, guest count and budget are: ';
     panel('Concierge','Plan a venue visit','<p>Pick a hall to request a sample visit, or prepare an enquiry to share with your own contact.</p><div class="toolbar">'+M.venues.map((v,i)=>button(v.name,'v'+i)).join('')+'</div><label>Your WhatsApp enquiry<textarea id="brief" rows="4">'+esc(brief)+'</textarea></label><button class="soft" data-act="whats">Open WhatsApp draft</button><p class="hint">Choose the recipient in WhatsApp. The demo has no staffed phone line.</p>',{...Object.fromEntries(M.venues.map((v,i)=>['v'+i,()=>visit(v)])),whats:()=>window.open('https://wa.me/?text='+encodeURIComponent(q('#brief').value),'_blank','noopener,noreferrer')});
   }
-  const routes={trips,partners,how,help,tour};
+  const routes={trips,partners,how,help,tour:()=>media('tour'),photos:()=>media('photos')};
   document.addEventListener('click',e=>{const el=e.target.closest('[data-app]');if(el&&routes[el.dataset.app])routes[el.dataset.app]();});
-  return {plan,visit,tour,trips,partners};
+  return {plan,visit,media,trips,partners,reveal};
 })();
